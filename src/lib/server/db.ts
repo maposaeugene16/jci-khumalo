@@ -22,8 +22,10 @@ export interface DbUser {
   created_at: string;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const DEFAULT_DB_PATH = path.join(DATA_DIR, 'jci-khumalo.db');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DEFAULT_DB_PATH = IS_SERVERLESS
+  ? '/tmp/jci-khumalo.db'
+  : path.resolve(process.cwd(), 'data', 'jci-khumalo.db');
 
 let sharedDb: DatabaseSync | null = null;
 
