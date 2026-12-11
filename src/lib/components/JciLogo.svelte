@@ -2,6 +2,7 @@
   interface Props {
     variant?: 'default' | 'inverted' | 'white' | 'black';
     showLocation?: boolean;
+    showFullName?: boolean;
     locationName?: string;
     height?: number;
     class?: string;
@@ -10,6 +11,7 @@
   let {
     variant = 'default',
     showLocation = true,
+    showFullName = false,
     locationName = 'Khumalo',
     height = 52,
     class: className = '',
@@ -29,7 +31,9 @@
   const locationFill = $derived(
     variant === 'white' ? '#FFFFFF' : variant === 'black' ? '#130F2D' : '#0097D7'
   );
-  const viewBox = $derived(showLocation ? '40 270 810 390' : '40 270 810 295');
+  const viewBox = $derived(
+    showFullName ? '40 270 810 435' : showLocation ? '40 270 810 390' : '40 270 810 295'
+  );
 </script>
 
 <svg
@@ -38,7 +42,7 @@
   style={`height: ${safeHeight}px; width: auto;`}
   class={`select-none shrink-0 ${className}`}
   role="img"
-  aria-label={showLocation ? `JCI ${locationName}` : 'JCI'}
+  aria-label={showFullName ? 'Junior Chamber International' : showLocation ? `JCI ${locationName}` : 'JCI'}
 >
   <g>
     <path
@@ -75,7 +79,31 @@
       points="798.02 497.63 798.02 518.41 795.76 518.41 795.76 501.93 788.83 512.04 788.64 512.04 781.72 501.86 781.72 518.41 779.43 518.41 779.43 497.63 781.44 497.63 788.74 508.3 796.03 497.63 798.02 497.63"
     />
   </g>
-  {#if showLocation}
+  {#if showFullName}
+    <!-- Secondary Logo Lockup per Brand Guide v1.4 Page 10 -->
+    <text
+      x="102"
+      y="618"
+      fill={wordmarkFill}
+      font-family="'Plus Jakarta Sans', sans-serif"
+      font-weight="600"
+      font-size="48"
+      letter-spacing="-0.3"
+    >
+      Junior Chamber
+    </text>
+    <text
+      x="102"
+      y="668"
+      fill={wordmarkFill}
+      font-family="'Plus Jakarta Sans', sans-serif"
+      font-weight="600"
+      font-size="48"
+      letter-spacing="-0.3"
+    >
+      International
+    </text>
+  {:else if showLocation}
     <text
       x="102"
       y="625"

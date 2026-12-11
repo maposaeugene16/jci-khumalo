@@ -186,7 +186,7 @@
               </div>
             </div>
             <a
-              href="/events"
+              href={`/events?event=${event.slug}`}
               class="mt-5 inline-flex items-center justify-center rounded-lg bg-[#F2FAFD] px-4 py-2 text-sm font-semibold text-[#0097D7] transition-colors hover:bg-[#0097D7] hover:text-white"
             >
               Details &amp; RSVP
@@ -267,7 +267,7 @@
             </div>
             <h3 class="mt-2 text-lg font-semibold text-[#130F2D]">{post.title}</h3>
             <p class="mt-2 flex-1 text-sm leading-relaxed text-[#4E4B62]">{post.excerpt}</p>
-            <a href="/news" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1F4789] hover:text-[#0097D7]">
+            <a href={`/news?article=${post.slug}`} class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1F4789] hover:text-[#0097D7]">
               Read Story <ArrowUpRight class="h-4 w-4" />
             </a>
           </div>

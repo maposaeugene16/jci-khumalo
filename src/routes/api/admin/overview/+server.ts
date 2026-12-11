@@ -53,25 +53,13 @@ export const GET: RequestHandler = async ({ locals }) => {
       publishedNews,
     },
     spiPillars: [
-      { code: 'SPI-1', label: 'Chapter Operations & Governance', score: 92, target: '2026 PoA Aligned' },
-      {
-        code: 'SPI-2',
-        label: 'Membership Engagement & Retention',
-        score: Math.min(100, activeMembers * 14),
-        target: `${activeMembers} Active`,
-      },
-      {
-        code: 'SPI-3',
-        label: 'Training & Leadership Hours',
-        score: Math.min(100, Math.round(verifiedTrainingHours * 4)),
-        target: `${verifiedTrainingHours} hrs logged`,
-      },
-      {
-        code: 'SPI-4',
-        label: 'Community Impact Execution',
-        score: Math.min(100, activeProjects * 20),
-        target: `${activeProjects} Active Projects`,
-      },
+      { code: 'Standard 1 (20%)', label: 'Chapter Organization Assessment', score: 92, target: 'Board & Governance' },
+      { code: 'Standard 2 (10%)', label: 'Annual Membership Payment', score: 88, target: `${activeMembers} Active Roster` },
+      { code: 'Standard 3 (15%)', label: 'Local Organization Growth', score: Math.min(100, activeMembers * 14), target: `${activeMembers} Active` },
+      { code: 'Standard 4 (15%)', label: 'Membership Feedback Surveys', score: 80, target: `${subscribersCount} Subscribers` },
+      { code: 'Standard 5 (15%)', label: 'International Programs (TOYP, CYE, RISE)', score: Math.min(100, activeProjects * 18), target: `${activeProjects} Programs` },
+      { code: 'Standard 6 (10%)', label: '2026 Plan of Action Implementation', score: Math.min(100, Math.round(verifiedTrainingHours * 4)), target: `${verifiedTrainingHours} Training Hrs` },
+      { code: 'Standard 7 (15%)', label: 'JCI Awards Participation', score: 85, target: `${publishedNews} Chapter Stories` },
     ],
   });
 };

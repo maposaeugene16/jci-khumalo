@@ -136,4 +136,34 @@
       </div>
     {/each}
   </div>
+
+  <!-- Global JCI Programs Alignment (from JCI Trello Resources) -->
+  <div class="mt-16 rounded-3xl bg-[#130F2D] p-8 text-white sm:p-10">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#57BCBC]">Global JCI Alignment</p>
+    <h2 class="mt-2 text-2xl font-normal text-white sm:text-3xl">
+      International Programs &amp; 2023–2027 Strategic Plan
+    </h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <p class="text-xs font-bold uppercase text-[#EFC40F]">JCI TOYP</p>
+        <p class="mt-1.5 font-semibold text-white">Ten Outstanding Young Persons</p>
+        <p class="mt-1.5 text-xs text-white/75">Honoring young Bulawayo leaders creating exceptional civic and professional impact.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <p class="text-xs font-bold uppercase text-[#57BCBC]">JCI CYE</p>
+        <p class="mt-1.5 font-semibold text-white">Creative Young Entrepreneur</p>
+        <p class="mt-1.5 text-xs text-white/75">Supporting innovative Matabeleland startups to compete nationally and globally.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <p class="text-xs font-bold uppercase text-[#0097D7]">JCI RISE</p>
+        <p class="mt-1.5 font-semibold text-white">Rebuild, Invest, Sustain, Evolve</p>
+        <p class="mt-1.5 text-xs text-white/75">Strengthening local SMEs, workforce readiness, and community mental health resilience.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <p class="text-xs font-bold uppercase text-[#57BCBC]">2026 PoA</p>
+        <p class="mt-1.5 font-semibold text-white">Lead. Connect. Evolve.</p>
+        <p class="mt-1.5 text-xs text-white/75">Executing the 2026 JCI Plan of Action through measurable SPI-aligned local projects.</p>
+      </div>
+    </div>
+  </div>
 </section>

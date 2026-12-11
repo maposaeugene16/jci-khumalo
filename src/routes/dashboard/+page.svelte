@@ -1,10 +1,11 @@
 <script lang="ts">
   import { invalidateAll } from '$app/navigation';
-  import { Award, Calendar, FolderKanban, Users, Settings, Plus, CheckCircle2, Shield } from 'lucide-svelte';
+  import { Award, Calendar, Users, Settings, Plus, CheckCircle2, Shield, Palette, ExternalLink } from 'lucide-svelte';
+  import JciLogo from '$lib/components/JciLogo.svelte';
 
   let { data } = $props();
 
-  let activeTab = $state<'overview' | 'training' | 'directory' | 'profile'>('overview');
+  let activeTab = $state<'overview' | 'training' | 'directory' | 'brand' | 'profile'>('overview');
 
   // Training submission state
   let courseName = $state('');
@@ -171,6 +172,13 @@
     </button>
     <button
       type="button"
+      onclick={() => (activeTab = 'brand')}
+      class={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${activeTab === 'brand' ? 'bg-[#0097D7] text-white' : 'bg-[#F2FAFD] text-[#130F2D]'}`}
+    >
+      <Palette class="h-4 w-4" /> Brand &amp; PR Kit
+    </button>
+    <button
+      type="button"
       onclick={() => (activeTab = 'profile')}
       class={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${activeTab === 'profile' ? 'bg-[#0097D7] text-white' : 'bg-[#F2FAFD] text-[#130F2D]'}`}
     >
@@ -315,6 +323,85 @@
             <p class="mt-2 text-xs text-[#4E4B62]">Focus: {m.opportunity_area}</p>
           </div>
         {/each}
+      </div>
+    </div>
+  {:else if activeTab === 'brand'}
+    <div class="mt-8 space-y-8">
+      <!-- Official Logo Colourways per Brand Guide v1.4 pages 10-16 -->
+      <div class="rounded-2xl border border-[#E5F5FB] bg-white p-6">
+        <h2 class="text-lg font-semibold text-[#130F2D]">Official JCI Khumalo Logo Lockups (v1.4)</h2>
+        <p class="mt-1 text-xs text-[#4E4B62]">
+          Minimum digital height: 32px · Minimum clearspace: half shield width on all sides · Location in Plus Jakarta Sans Bold, JCI Blue.
+        </p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#E5F5FB] bg-[#F2FAFD] p-6">
+            <JciLogo variant="default" height={54} showLocation={true} locationName="Khumalo" />
+            <span class="mt-3 text-xs font-semibold text-[#4E4B62]">Default (Light)</span>
+          </div>
+          <div class="flex flex-col items-center justify-center rounded-xl bg-[#130F2D] p-6">
+            <JciLogo variant="inverted" height={54} showLocation={true} locationName="Khumalo" />
+            <span class="mt-3 text-xs font-semibold text-white/75">Inverted (JCI Black)</span>
+          </div>
+          <div class="flex flex-col items-center justify-center rounded-xl bg-[#0097D7] p-6">
+            <JciLogo variant="white" height={54} showLocation={true} locationName="Khumalo" />
+            <span class="mt-3 text-xs font-semibold text-white">White (JCI Blue)</span>
+          </div>
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#E5F5FB] bg-white p-6">
+            <JciLogo variant="default" height={54} showFullName={true} />
+            <span class="mt-3 text-xs font-semibold text-[#4E4B62]">Secondary Formal Lockup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Palette & Typography -->
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="rounded-2xl border border-[#E5F5FB] bg-white p-6">
+          <h3 class="text-base font-semibold text-[#130F2D]">Official Brand Color Hierarchy</h3>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {#each [
+              { name: 'JCI Blue (35%)', hex: '#0097D7', bg: 'bg-[#0097D7] text-white' },
+              { name: 'JCI Black (20%)', hex: '#130F2D', bg: 'bg-[#130F2D] text-white' },
+              { name: 'JCI White (20%)', hex: '#FFFFFF', bg: 'bg-white text-[#130F2D] border border-slate-200' },
+              { name: 'JCI Navy (10%)', hex: '#1F4789', bg: 'bg-[#1F4789] text-white' },
+              { name: 'JCI Teal (10%)', hex: '#57BCBC', bg: 'bg-[#57BCBC] text-[#130F2D]' },
+              { name: 'JCI Yellow (5%)', hex: '#EFC40F', bg: 'bg-[#EFC40F] text-[#130F2D]' },
+            ] as c}
+              <div class={`rounded-xl p-4 ${c.bg}`}>
+                <p class="text-xs font-bold">{c.name}</p>
+                <p class="mt-1 font-mono text-xs opacity-90">{c.hex}</p>
+              </div>
+            {/each}
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#E5F5FB] bg-[#F2FAFD] p-6">
+          <h3 class="text-base font-semibold text-[#130F2D]">Official Brand Reference Resources</h3>
+          <p class="mt-1 text-xs text-[#4E4B62]">
+            Typefaces: <strong>Plus Jakarta Sans</strong> (Primary), <strong>Arvo</strong> (Editorial Quotes), <strong>Readex Pro</strong> (Canva Fallback).
+          </p>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a href="https://jci.cc/resources/jci-branding-guidelines/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#0097D7] hover:underline">
+                JCI Corporate Branding &amp; Identity <ExternalLink class="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <a href="https://jci.cc/wp-content/uploads/2025/07/251218_JCI_Brand-Guide-v1-4.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#0097D7] hover:underline">
+                JCI Brand Guidelines v1.4 (18 Dec 2025 PDF) <ExternalLink class="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <a href="https://jci.cc/logo-generator/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#0097D7] hover:underline">
+                JCI Local / National Logo Generator <ExternalLink class="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <a href="https://trello.com/b/Rttm3Ywf/jci-resources" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#0097D7] hover:underline">
+                JCI Trello Resources Board <ExternalLink class="h-3.5 w-3.5" />
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   {:else if activeTab === 'profile'}

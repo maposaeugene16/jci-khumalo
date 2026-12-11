@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { X, ArrowUpRight } from 'lucide-svelte';
   import JciRipple from '$lib/components/JciRipple.svelte';
   import type { NewsPost } from '$lib/types';
@@ -7,6 +8,14 @@
 
   let activeCategory = $state('All');
   let selectedPost = $state<NewsPost | null>(null);
+
+  $effect(() => {
+    const slug = page.url.searchParams.get('article');
+    if (slug && !selectedPost) {
+      const match = data.posts.find((p) => p.slug === slug);
+      if (match) selectedPost = match;
+    }
+  });
 
   const categories = ['All', 'Chapter News', 'Partnerships', 'Leadership', 'Member Spotlight'];
 

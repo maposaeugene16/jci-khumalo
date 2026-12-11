@@ -8,6 +8,9 @@
   let password = $state('');
   let loading = $state(false);
   let errorMsg = $state('');
+  let showForgot = $state(false);
+  let forgotEmail = $state('');
+  let forgotSent = $state('');
 
   function fillDemo(type: 'admin' | 'member') {
     if (type === 'admin') {
@@ -40,6 +43,24 @@
       errorMsg = 'Network error. Please try again.';
     } finally {
       loading = false;
+    }
+  }
+  async function handleForgot(e: SubmitEvent) {
+    e.preventDefault();
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: 'Member Account Recovery',
+        email: forgotEmail,
+        inquiry_type: 'Account Recovery',
+        subject: 'Password Reset Request',
+        message: `Password reset assistance requested for member account: ${forgotEmail}`,
+      }),
+    });
+    if (res.ok) {
+      forgotSent = 'Recovery request sent to the JCI Khumalo Back Office administrators.';
+      forgotEmail = '';
     }
   }
 </script>
@@ -80,9 +101,21 @@
         </div>
 
         <div>
-          <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-[#130F2D]">
-            Password
-          </label>
+          <div class="flex items-center justify-between">
+            <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-[#130F2D]">
+              Password
+            </label>
+            <button
+              type="button"
+              onclick={() => {
+                showForgot = true;
+                forgotSent = '';
+              }}
+              class="text-xs font-semibold text-[#0097D7] hover:underline"
+            >
+              Forgot?
+            </button>
+          </div>
           <input
             id="password"
             type="password"
@@ -163,3 +196,34 @@
     </div>
   </div>
 </section>
+
+{#if showForgot}
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#130F2D]/70 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <h3 class="text-lg font-semibold text-[#130F2D]">Reset Chapter Password</h3>
+      <p class="mt-1 text-xs text-[#4E4B62]">
+        Enter your member email to notify the JCI Khumalo Secretary &amp; Back Office team for a reset link.
+      </p>
+      {#if forgotSent}
+        <p class="mt-4 rounded-xl bg-[#F2FAFD] p-3 text-xs font-semibold text-[#0097D7]">{forgotSent}</p>
+      {/if}
+      <form onsubmit={handleForgot} class="mt-4 space-y-3">
+        <input
+          type="email"
+          required
+          bind:value={forgotEmail}
+          placeholder="member@jcikhumalo.org.zw"
+          class="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0097D7] focus:outline-none"
+        />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick={() => (showForgot = false)} class="rounded-lg px-4 py-2 text-xs font-semibold text-[#4E4B62] hover:bg-slate-100">
+            Close
+          </button>
+          <button type="submit" class="rounded-lg bg-[#0097D7] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F4789]">
+            Request Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{/if}

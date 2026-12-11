@@ -134,8 +134,12 @@ test('Production SvelteKit server serves pages, APIs, auth, RBAC, and excludes G
       headers: { Cookie: adminCookie },
     });
     assert.equal(adminOverview.status, 200);
-    const overviewData = (await adminOverview.json()) as { metrics: { activeMembers: number } };
+    const overviewData = (await adminOverview.json()) as {
+      metrics: { activeMembers: number };
+      spiPillars: Array<{ code: string }>;
+    };
     assert.ok(overviewData.metrics.activeMembers >= 5);
+    assert.equal(overviewData.spiPillars.length, 7);
   } finally {
     serverProc.kill();
   }

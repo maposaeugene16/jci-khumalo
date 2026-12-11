@@ -317,13 +317,19 @@
     </div>
 
     <div class="mt-8 rounded-2xl border border-[#E5F5FB] bg-white p-6">
-      <h2 class="text-lg font-semibold text-[#130F2D]">JCI Standard Performance Indicator (SPI) Alignment</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold text-[#130F2D]">JCI Standard Performance Indicator (SPI) Alignment (1–7)</h2>
+        <span class="rounded-full bg-[#E5F5FB] px-3 py-1 text-xs font-bold text-[#0097D7]">100% Weighted Score</span>
+      </div>
       <div class="mt-5 grid gap-4 md:grid-cols-2">
         {#each [
-          { code: 'SPI-1', label: 'Chapter Operations & 2026 PoA Governance', pct: 92 },
-          { code: 'SPI-2', label: 'Membership Growth & Active Engagement', pct: Math.min(100, activeMembers * 14) },
-          { code: 'SPI-3', label: 'JCI Training & Leadership Development', pct: Math.min(100, Math.round(verifiedHours * 4)) },
-          { code: 'SPI-4', label: 'Community Impact & Enterprise Execution', pct: Math.min(100, data.projects.length * 18) },
+          { code: 'Standard 1 (20%)', label: 'Chapter Organization Assessment & Governance', pct: 92 },
+          { code: 'Standard 2 (10%)', label: 'Annual Membership Payment & Dues', pct: 88 },
+          { code: 'Standard 3 (15%)', label: 'Local Organization Growth & Retention', pct: Math.min(100, activeMembers * 14) },
+          { code: 'Standard 4 (15%)', label: 'JCI Membership Feedback Surveys', pct: 80 },
+          { code: 'Standard 5 (15%)', label: 'International Programs (TOYP, CYE, JCI RISE)', pct: Math.min(100, data.projects.length * 18) },
+          { code: 'Standard 6 (10%)', label: 'Implementation of 2026 Plan of Action', pct: Math.min(100, Math.round(verifiedHours * 4)) },
+          { code: 'Standard 7 (15%)', label: 'JCI Awards & Recognition Participation', pct: 85 },
         ] as spi}
           <div class="rounded-xl bg-[#F2FAFD] p-4">
             <div class="flex items-center justify-between text-xs font-bold">

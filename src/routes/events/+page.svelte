@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { Calendar, MapPin, Users, Search, X, CheckCircle2 } from 'lucide-svelte';
   import JciRipple from '$lib/components/JciRipple.svelte';
   import type { ChapterEvent } from '$lib/types';
@@ -8,6 +9,11 @@
   let events = $state<ChapterEvent[]>([]);
   $effect(() => {
     events = data.events;
+    const slug = page.url.searchParams.get('event');
+    if (slug && !selectedEvent) {
+      const match = data.events.find((e) => e.slug === slug);
+      if (match) selectedEvent = match;
+    }
   });
 
   let activeCategory = $state('All');

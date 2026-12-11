@@ -105,7 +105,31 @@
             <li><a href="/admin" class="hover:text-[#0097D7] transition-colors">Back Office</a></li>
           </ul>
 
-          <h3 class="mt-7 text-sm font-semibold uppercase tracking-wider text-[#57BCBC]">Legal</h3>
+          <h3 class="mt-7 text-sm font-semibold uppercase tracking-wider text-[#57BCBC]">Follow Us</h3>
+          <ul class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-white/85">
+            <li>
+              <a href="https://jci.cc" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 px-2.5 py-1 hover:border-[#0097D7] hover:text-[#57BCBC]">
+                JCI Global
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 px-2.5 py-1 hover:border-[#0097D7] hover:text-[#57BCBC]">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 px-2.5 py-1 hover:border-[#0097D7] hover:text-[#57BCBC]">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 px-2.5 py-1 hover:border-[#0097D7] hover:text-[#57BCBC]">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+
+          <h3 class="mt-6 text-sm font-semibold uppercase tracking-wider text-[#57BCBC]">Legal</h3>
           <ul class="mt-3 space-y-2 text-sm text-white/80">
             <li><a href="/our-terms" class="hover:text-[#0097D7] transition-colors">Terms of Use</a></li>
             <li><a href="/privacy-policy" class="hover:text-[#0097D7] transition-colors">Privacy Policy</a></li>
